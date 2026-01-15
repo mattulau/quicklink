@@ -37,7 +37,7 @@ app.post('/shorten', (req, res) => {
   fs.writeFile('./saved_url.json', newFile, err => { // making changes to the JSON file
     // error checking
     if(err) throw err;
-  res.json({ [short_code]: url_to_shorten}) // sends a response back to the client confirming short code and original url
+  res.json({short_code, url_to_shorten}) // sends a response back to the client confirming short code and original url
   });
 
 })
