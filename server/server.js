@@ -1,16 +1,14 @@
 const express = require('express')
 const app = express()
 const port = 3000
+const saved_urls = require('./saved_url.json')
 
-let saved_urls = {cheese: ('https://google.com')}
+app.use(express.json()) // for parsing application/json
+
+
 
 app.get('/', (req, res) => {
   res.send('Hello World!')
-})
-
-// Post is when a user wants to give data to create or process something
-app.post('/', (req, res) => {
-  res.send('Got a POST request')
 })
 
 // get is when a user wants to get data from the server
@@ -22,6 +20,14 @@ app.get('/l/:value', (req, res) => {
     res.send("Invalid url")
   }
 })
+
+// Post is when a user wants to give data to create or process something
+app.post('/shorten', (req, res) => {
+  console.log(req.body)
+  const url_to_shorten = req.body.url_to_shorten
+  res.json(url_to_shorten)
+})
+
 
 app.listen(port, () => {
   console.log(`quicklink listening on port ${port}`)
